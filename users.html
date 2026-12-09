@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage user rights | Hope, Inc. ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="users" data-nav="users" data-crumb="Manage user rights" data-roles="superadmin,admin">
+  <main id="page" hidden>
+    <div class="page-head">
+      <div><p class="eyebrow" data-eyebrow></p><h1>Manage user rights</h1><p class="sub">User Management / Manage rights</p></div>
+    </div>
+    <section class="card rights-panel">
+      <div class="rights-panel-head"><div><h2>Manage user rights</h2><p class="small">Select an account to manage its rights.</p></div><a class="rights-close" href="dashboard.html" aria-label="Close">×</a></div>
+      <div class="notice" style="margin:0 0 16px"><span>ⓘ</span><span>Select an account before assigning permissions. Module access is required before individual actions are available.</span></div>
+      <div class="rights-select-row">
+        <label class="sr" for="rightsAccount">Select account</label>
+        <select class="inp" id="rightsAccount"><option value="">Loading accounts…</option></select>
+        <div class="rights-bulk"><button class="btn btn-outline" type="button" id="rightsSelectAll">Select All</button><button class="btn btn-outline" type="button" id="rightsSelectNone">Select None</button><span>Applies to the permissions shown below.</span></div>
+      </div>
+      <section class="rights-preview" style="margin:16px 0">
+        <h3>Employee account link</h3>
+        <p class="small">Connect this login account to its matching HR employee record. Each employee can be linked to only one account.</p>
+        <div class="rights-select-row">
+          <label class="sr" for="employeeLinkSelect">HR employee</label>
+          <select class="inp" id="employeeLinkSelect" disabled><option value="">Select an account first</option></select>
+          <button class="btn btn-outline" type="button" id="employeeLinkSave" disabled>Save employee link</button>
+        </div>
+        <p id="employeeLinkStatus" class="small" role="status">Select an account to view its employee link.</p>
+      </section>
+      <div id="rightsContent" class="rights-grid" hidden>
+        <div class="rights-column">
+          <section class="rights-group"><h3>Customer Management</h3><label class="check"><input type="checkbox" data-module="customers"> Module access · Customer Management</label><div class="rights-actions">
+            <label class="check"><input type="checkbox" data-right="customers.add"> Add Customer</label><label class="check"><input type="checkbox" data-right="customers.edit"> Edit Customer</label><label class="check"><input type="checkbox" data-right="customers.delete"> Delete Customer</label>
+          </div></section>
+          <section class="rights-group"><h3>Product Management</h3><label class="check"><input type="checkbox" data-module="products"> Module access · Product Management</label><div class="rights-actions">
+            <label class="check"><input type="checkbox" data-right="products.add"> Add Product</label><label class="check"><input type="checkbox" data-right="products.edit"> Edit Product</label><label class="check"><input type="checkbox" data-right="products.delete"> Delete Product</label><label class="check"><input type="checkbox" data-right="prices.add"> Add Price</label><label class="check"><input type="checkbox" data-right="prices.edit"> Edit Price</label><label class="check"><input type="checkbox" data-right="prices.delete"> Delete Price</label>
+          </div></section>
+          <section class="rights-group"><h3>Human Resources</h3><label class="check"><input type="checkbox" data-module="hr"> Module access · Human Resources</label><div class="rights-actions">
+            <label class="check"><input type="checkbox" data-right="jobs.add"> Add Job</label><label class="check"><input type="checkbox" data-right="jobs.edit"> Edit Job</label><label class="check"><input type="checkbox" data-right="jobs.delete"> Delete Job</label><label class="check"><input type="checkbox" data-right="departments.add"> Add Department</label><label class="check"><input type="checkbox" data-right="departments.edit"> Edit Department</label><label class="check"><input type="checkbox" data-right="departments.delete"> Delete Department</label><label class="check"><input type="checkbox" data-right="employees.add"> Add Employee</label><label class="check"><input type="checkbox" data-right="employees.edit"> Edit Employee</label><label class="check"><input type="checkbox" data-right="employees.delete"> Delete Employee</label><label class="check"><input type="checkbox" data-right="jobhistory.view"> View Job History</label><label class="check"><input type="checkbox" data-right="jobhistory.add"> Add Job History</label><label class="check"><input type="checkbox" data-right="jobhistory.edit"> Edit Job History</label><label class="check"><input type="checkbox" data-right="jobhistory.delete"> Delete Job History</label>
+          </div></section>
+        </div>
+        <div class="rights-column">
+          <section class="rights-group"><h3>Sales Management</h3><label class="check"><input type="checkbox" data-module="sales"> Module access · Sales Management</label><div class="rights-actions">
+            <label class="check"><input type="checkbox" data-right="sales.add"> Add Sale</label><label class="check"><input type="checkbox" data-right="sales.edit"> Edit Sale</label><label class="check"><input type="checkbox" data-right="sales.delete"> Delete Sale</label><label class="check"><input type="checkbox" data-right="sales.view_details"> View Sale Details</label><label class="check"><input type="checkbox" data-right="sales.add_details"> Add Sale Details</label><label class="check"><input type="checkbox" data-right="sales.edit_details"> Edit Sale Details</label><label class="check"><input type="checkbox" data-right="sales.delete_details"> Delete Sale Details</label>
+          </div></section>
+          <section class="rights-group"><h3>Reports</h3><label class="check"><input type="checkbox" data-module="reports"> Module access · Reports</label><div class="rights-actions">
+            <label class="check"><input type="checkbox" data-right="reports.view"> View Reports</label><label class="check"><input type="checkbox" data-right="reports.top_customers"> Top Customers</label><label class="check"><input type="checkbox" data-right="reports.product_master"> Product Master List</label><label class="check"><input type="checkbox" data-right="reports.top_products"> Top Products</label><label class="check"><input type="checkbox" data-right="reports.active_employees"> Active Employees</label><label class="check"><input type="checkbox" data-right="reports.all_employees"> All Employees</label><label class="check"><input type="checkbox" data-right="reports.employee_job_history"> Employee Job History</label><label class="check"><input type="checkbox" data-right="reports.top_sales"> Top Sales</label>
+          </div></section>
+          <section class="rights-preview"><h3>Permission preview</h3><p>Granted modules and actions will appear after permissions are saved.</p><p>Restoring inactive records requires an authorized Admin or Superadmin account. Granting a permission never changes an account’s role.</p></section>
+        </div>
+      </div>
+      <p id="rightsEmpty" class="muted rights-empty">Choose an account to display its permissions.</p>
+      <div class="form-actions"><button class="btn btn-outline" type="button" id="rightsCancel">Cancel</button><button class="btn btn-primary" type="button" id="rightsSave" disabled>Save Changes</button></div>
+      <p id="rightsError" class="form-error" role="alert"></p>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script><script src="core.js"></script><script src="pages.js"></script>
+</body></html>

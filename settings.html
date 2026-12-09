@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>System Settings | Hope, Inc. ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /><link rel="stylesheet" href="style.css" /></head>
+<body data-page="settings" data-nav="settings" data-crumb="System Settings" data-roles="superadmin">
+<main id="page" hidden>
+  <div class="page-head"><div><p class="eyebrow" data-eyebrow></p><h1>System Settings</h1><p class="sub">Superadmin only · Organization preferences and access policy</p></div></div>
+  <div class="notice"><span>ⓘ</span><span>Only Superadmin can view or change these settings. The menu and this page are hidden from Admin and User accounts.</span></div>
+  <form id="settingsForm" class="settings-grid">
+    <div class="settings-left">
+      <section class="card"><h2>Organization</h2><p class="small">Used in workspace headings and report output.</p>
+        <div class="field"><label for="orgName">Organization name</label><input class="inp" id="orgName" name="org_name" required /></div>
+        <div class="field"><label for="businessAddress">Business address</label><input class="inp" id="businessAddress" name="business_address" /></div>
+        <div class="field"><label for="contactEmail">Contact email</label><input class="inp" id="contactEmail" name="contact_email" type="email" /></div>
+        <div class="grid-2"><div class="field"><label for="currency">Currency</label><select class="inp" id="currency" name="currency"><option value="PHP">PHP · Philippine pesos</option><option value="USD">USD · US dollars</option><option value="EUR">EUR · Euros</option><option value="GBP">GBP · British pounds</option></select></div><div class="field"><label for="dateDisplay">Date display</label><select class="inp" id="dateDisplay" name="date_display"><option value="DD MMM YYYY">DD MMM YYYY</option><option value="MM/DD/YYYY">MM/DD/YYYY</option><option value="YYYY-MM-DD">YYYY-MM-DD</option></select></div></div>
+        <div class="field"><label for="timezone">Workspace timezone</label><select class="inp" id="timezone" name="timezone"><option value="Asia/Manila">Asia/Manila (UTC+08:00)</option><option value="UTC">UTC</option><option value="Asia/Singapore">Asia/Singapore</option><option value="America/Los_Angeles">America/Los_Angeles</option></select></div>
+      </section>
+      <section class="card"><h2>Record policy</h2><p class="small">Shared business rules, not editable record totals.</p>
+        <div class="field"><label>Deletion policy · Read only</label><input class="inp" value="Soft deletion only" readonly /></div>
+        <div class="field"><label>Restore access · Read only</label><input class="inp" value="Authorized Admin and Superadmin" readonly /></div>
+        <p class="hint">Record stamps capture the latest action, acting user and workspace timestamp. Dashboard totals are calculated from records and cannot be edited here.</p>
+      </section>
+    </div>
+    <div class="settings-right">
+      <section class="card"><h2>Account security</h2><p class="small">A practical baseline for workspace access.</p>
+        <div class="field"><label for="passwordLength">Minimum password length</label><select class="inp" id="passwordLength" name="min_password_length"><option value="8">8 characters</option><option value="10">10 characters</option><option value="12">12 characters</option><option value="14">14 characters</option></select></div>
+        <div class="field"><label for="sessionTimeout">Session inactivity timeout</label><select class="inp" id="sessionTimeout" name="session_timeout"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="120">2 hours</option><option value="0">No automatic timeout</option></select></div>
+        <div class="checks"><label class="check"><input type="checkbox" id="requireComplex" name="require_complex_password"> Require a number and a symbol in passwords</label><label class="check"><input type="checkbox" id="preventBlocked" name="prevent_blocked_signin" checked disabled> Prevent blocked accounts from signing in</label></div>
+      </section>
+      <section class="card"><h2>Registration and roles</h2><p class="small">Role boundaries apply across every module.</p>
+        <div class="field"><label>Default registration role · Read only</label><input class="inp" value="User" readonly /></div>
+        <div class="field"><label>Available roles · Read only</label><input class="inp" value="Superadmin · Admin · User" readonly /></div>
+        <p class="hint">Only Superadmin can assign all roles. Admin manages User accounts and their rights, never Superadmin accounts.</p>
+      </section>
+      <section class="card settings-change"><h2>Latest settings change</h2><p id="settingsChangedBy">—</p><small id="settingsChangedAt">—</small></section>
+    </div>
+    <div class="settings-actions"><button class="btn btn-outline" type="reset" id="discardSettings">Discard changes</button><button class="btn btn-primary" type="submit" id="saveSettings">Save settings</button></div>
+    <p id="settingsError" class="form-error settings-error" role="alert"></p>
+  </form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="core.js"></script><script src="pages.js"></script>
+</body></html>
